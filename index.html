@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tombol Scroll ke Top</title>
+  <style>
+    /* Konten halaman panjang agar bisa discroll */
+    body {
+      height: 2500px; /* kedalaman >2000px */
+      background: linear-gradient(white, lightblue);
+      font-family: Arial, sans-serif;
+      padding: 20px;
+    }
+
+    h1 {
+      text-align: center;
+      margin-top: 50px;
+    }
+
+    /* Tombol ke atas */
+    #toTopBtn {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      background-color: #007bff;
+      color: white;
+      border: none;
+      border-radius: 50%;
+      padding: 15px 20px;
+      font-size: 20px;
+      cursor: pointer;
+      opacity: 0.5;
+      transition: opacity 0.3s, transform 0.3s;
+      display: none; /* awalnya hidden */
+    }
+
+    #toTopBtn:hover {
+      opacity: 1; /* saat hover opacity 100% */
+      transform: scale(1.1);
+    }
+  </style>
+</head>
+<body>
+  <h1>Scroll ke Bawah, Lalu Klik Tombol Panah untuk Kembali ke Atas</h1>
+
+  <button id="toTopBtn">↑</button>
+
+  <script>
+    // Ambil tombol
+    const toTopBtn = document.getElementById("toTopBtn");
+
+    // Saat di-scroll lebih dari 500px, tampilkan tombol
+    window.onscroll = function() {
+      if (document.body.scrollTop > 500 || document.documentElement.scrollTop > 500) {
+        toTopBtn.style.display = "block";
+      } else {
+        toTopBtn.style.display = "none";
+      }
+    };
+
+    // Saat tombol diklik, kembali ke atas halaman
+    toTopBtn.onclick = function() {
+      window.scrollTo({
+        top: 0,
+        behavior: "smooth" // efek scroll halus
+      });
+    };
+  </script>
+</body>
+</html>
